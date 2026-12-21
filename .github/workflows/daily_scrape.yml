@@ -28,11 +28,11 @@ jobs:
       - name: Run tracker script
         run: python tracker.py
 
-      - name: Commit and push updated CSVs
+      - name: Commit and push updated CSV
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add wow_signal_spotify_stats.csv wow_signal_milestones.csv
+          git add wow_signal_spotify_stats.csv
           git commit -m "Update The Wow! Signal Spotify stats $(date -u +'%Y-%m-%d')" || exit 0
           git pull --rebase
           git push
